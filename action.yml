@@ -1,0 +1,27 @@
+name: 'mrrbox — Billing CSV to MRR, Cohort & Churn Report'
+description: 'Zero-cloud Stripe, Razorpay, Lemon Squeezy & Gumroad billing CSV analyzer outputting JSON metrics and static HTML dashboards.'
+author: 'Vidit Jain'
+inputs:
+  csv-files:
+    description: 'Space-separated CSV export paths'
+    required: true
+  currency:
+    description: 'Target reporting currency (default: USD)'
+    required: false
+    default: 'USD'
+  html-out:
+    description: 'Optional output HTML report path'
+    required: false
+    default: ''
+runs:
+  using: 'composite'
+  steps:
+    - name: Run mrrbox
+      shell: bash
+      run: |
+        read -ra FILES <<< "${{ inputs.csv-files }}"
+        ARGS=(report "${FILES[@]}" --currency "${{ inputs.currency }}")
+        if [ -n "${{ inputs.html-out }}" ]; then
+          ARGS+=(--html "${{ inputs.html-out }}")
+        fi
+        npx -y mrrbox@0.1.0 "${ARGS[@]}"

@@ -1,0 +1,59 @@
+{
+  "name": "mrrbox",
+  "version": "0.1.0",
+  "description": "Zero-cloud Stripe, Razorpay, Lemon Squeezy & Gumroad billing CSV-to-MRR, ARR, NRR/GRR, cohort retention, and failed-payment analyzer + static HTML dashboard.",
+  "type": "module",
+  "bin": {
+    "mrrbox": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "action.yml",
+    "README.md",
+    "CONTRIBUTING.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "bun run build && bun test"
+  },
+  "keywords": [
+    "mrr",
+    "arr",
+    "saas-metrics",
+    "churn",
+    "cohort",
+    "stripe",
+    "razorpay",
+    "lemonsqueezy",
+    "gumroad",
+    "csv",
+    "cli",
+    "ai-agents",
+    "skill"
+  ],
+  "author": "Vidit Jain <viditjain180@gmail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/viditjain25/mrrbox.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}
